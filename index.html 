@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESey DONAT BOT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:18px;
+background:#090419;color:white;
+font-family:Arial,sans-serif;
+}
+header{text-align:center;padding:20px}
+.logo{font-size:32px;font-weight:bold;color:#ce70ff}
+.card{
+background:linear-gradient(140deg,#35105c,#160a2c);
+border:1px solid #7134ad;
+border-radius:18px;padding:17px;margin:14px 0;
+}
+h2{font-size:20px}
+.grid{
+display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.item{
+background:#1b1032;border:1px solid #6330a0;
+border-radius:15px;padding:17px 7px;text-align:center;
+}
+.item.selected{border:2px solid #d35aff;background:#39145b}
+.gold{font-size:21px;color:#ffcf42;font-weight:bold}
+.price{margin-top:9px;font-weight:bold}
+button{
+width:100%;padding:15px;border:0;border-radius:13px;
+background:linear-gradient(90deg,#a52bea,#6420d4);
+color:white;font-size:17px;font-weight:bold;margin-top:12px;
+}
+input{
+width:100%;padding:15px;border-radius:12px;
+border:1px solid #7540a5;background:#160d29;
+color:white;font-size:16px;margin:8px 0;
+}
+a{color:#d18aff;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💎 ESEY STORE</div>
+<p>Standoff 2 Gold do‘koni</p>
+</header>
+
+<div class="card">
+<h2>💜 Xush kelibsiz!</h2>
+ESey DONAT BOT — tezkor va qulay donat xizmati.
+</div>
+
+<h2>💎 Gold paketlari</h2>
+<div class="grid" id="products"></div>
+
+<div class="card">
+<h2>📦 Buyurtma berish</h2>
+<p id="chosen">Gold tanlang</p>
+<input id="player" placeholder="Standoff 2 ID">
+<button onclick="order()">BUYURTMA BERISH 🚀</button>
+</div>
+
+<div class="card">
+<h2>📞 Biz bilan aloqa</h2>
+<p>Admin: <a href="https://t.me/easy69uz">@easy69uz</a></p>
+<p>Kanal: <a href="https://t.me/easy_danat">@easy_danat</a></p>
+<p>Xizmatlar: <a href="https://t.me/easy_xizmatlar">@easy_xizmatlar</a></p>
+<p>Acc savdo: <a href="https://t.me/elbek_savdoo">@elbek_savdoo</a></p>
+</div>
+
+<div class="card">
+‼️ Agar sabr qilishni bilmasangiz, Gold olmay qo‘ya qoling ✔️
+<p style="text-align:center">© ESey DONAT BOT</p>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){
+tg.ready();
+tg.expand();
+}
+
+const prices=[
+[100,10990],
+[200,21990],
+[300,33990],
+[400,43990],
+[500,54990],
+[1000,109990],
+[1500,164990],
+[2000,219990],
+[3000,329990]
+];
+
+let selected=null;
+const products=document.getElementById("products");
+
+prices.forEach(([gold,price])=>{
+let div=document.createElement("div");
+div.className="item";
+div.innerHTML=
+`<div class="gold">💎 ${gold} GOLD</div>
+<div class="price">${price.toLocaleString("uz-UZ")} so‘m</div>`;
+
+div.onclick=()=>{
+document.querySelectorAll(".item")
+.forEach(x=>x.classList.remove("selected"));
+div.classList.add("selected");
+selected={gold,price};
+document.getElementById("chosen").innerText=
+gold+" GOLD — "+price.toLocaleString("uz-UZ")+" so‘m";
+};
+products.appendChild(div);
+});
+
+function order(){
+let player=document.getElementById("player").value.trim();
+
+if(!selected)return alert("Gold tanlang!");
+if(!player)return alert("O‘yin ID kiriting!");
+
+let data={
+type:"gold_order",
+gold:selected.gold,
+price:selected.price,
+player_id:player
+};
+
+if(tg){
+tg.sendData(JSON.stringify(data));
+}else{
+alert("Buyurtma yuborish uchun bot ichidan oching!");
+}
+}
+</script>
+
+</body>
+</html>
