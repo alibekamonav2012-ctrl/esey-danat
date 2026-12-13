@@ -1,13 +1,13 @@
+
 name: Telegram Bot
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 jobs:
   run:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -23,5 +23,5 @@ jobs:
       - name: Run bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          ADMIN_ID:
-${{ secrets.ADMIN_ID }}     run: python bot.py
+          ADMIN_ID: ${{ secrets.ADMIN_ID }}
+        run: python bot.py
